@@ -7,6 +7,7 @@ const talkInput = document.getElementById('talkInput');
 const talkForm = document.getElementById('talkForm');
 const micBtn = document.getElementById('micBtn');
 const answerBtn = document.getElementById('answerBtn');
+const exportMdBtn = document.getElementById('exportMdBtn');
 const hearBtn = document.getElementById('hearBtn');
 const recordVoice = document.getElementById('recordVoice');
 const learnVoice = document.getElementById('learnVoice');
@@ -627,6 +628,25 @@ answerBtn.addEventListener('click', async () => {
   }
   history.push({ role: 'me', text: data.text });
   await speak(data.text, 'Me');
+});
+
+if (typeof exportMdBtn !== 'undefined' && exportMdBtn) exportMdBtn.addEventListener('click', () => {
+  try {
+    const TX = window.LikenessTranscript;
+    if (!TX) throw new Error('exporter missing');
+    const md = TX.formatTranscriptMarkdown(history, 'Likeness Desk Session');
+    const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'likeness-desk-transcript.md';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 3000);
+    setStatus('Transcript exported (' + history.length + ' turns).');
+  } catch (err) {
+    setStatus('Nothing to export yet — talk first.', true);
+  }
 });
 
 micBtn.addEventListener('click', () => {

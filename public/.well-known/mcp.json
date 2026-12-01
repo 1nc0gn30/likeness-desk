@@ -1,7 +1,7 @@
 {
   "mcpVersion": "2025-03-26",
   "name": "likeness-desk",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "description": "Likeness Desk — Local AI Video Double & Voice/Lip-Sync Workstation MCP server (stdio JSON-RPC 2.0).",
   "homepage": "https://zoth.nullai.tech/tools/likeness-desk",
   "repository": "https://github.com/1nc0gn30/likeness-desk",
@@ -15,7 +15,7 @@
     {
       "id": "likeness-desk",
       "name": "Likeness Desk (AI Video Double)",
-      "version": "2.6.0",
+      "version": "2.7.0",
       "transport": "stdio",
       "command": "likeness-desk",
       "args": ["mcp"],

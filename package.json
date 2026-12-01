@@ -1,6 +1,6 @@
 {
   "name": "likeness-desk",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "description": "Local AI video double and voice/lip-sync workstation (Node.js :9395 coordinator + Chatterbox Turbo CPU :9396 + Wav2Lip CUDA :9397).",
   "license": "MIT",
   "author": "Neal Frazier Tech (@1nc0gn30) <contact@nullai.tech>",

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Likeness Desk v2.6.0 — Portable ZothOS CLI & Launcher."""
+"""Likeness Desk v2.7.0 — Portable ZothOS CLI & Launcher."""
 
 import argparse
 import json
@@ -18,7 +18,7 @@ TOOL_DESC = (
     "Local GPU voice cloning (Chatterbox Turbo :9396) and Wav2Lip mouth lip-sync "
     "(:9397) coordinated over loopback :9395, with optional xAI chat when XAI_API_KEY is set."
 )
-TOOL_VERSION = "2.6.0"
+TOOL_VERSION = "2.7.0"
 TOOL_CATEGORY = "Voice & Real-Time"
 DEFAULT_PORT = int(os.environ.get("LIKENESS_PORT") or os.environ.get("PORT") or "9395")
 STUDIO_URL = f"http://127.0.0.1:3000/tools/{TOOL_ID}"
@@ -57,7 +57,7 @@ def redact_path(path_obj: Path) -> str:
 
 
 def _http_json(url: str, payload=None, timeout: float = 3.0):
-    headers = {"Accept": "application/json", "User-Agent": "likeness-desk-cli/2.6.0"}
+    headers = {"Accept": "application/json", "User-Agent": "likeness-desk-cli/2.7.0"}
     data = None
     method = "GET"
     if payload is not None:

@@ -2,7 +2,7 @@
   <img src="assets/hero-banner.svg" alt="Likeness Desk — Local GPU Voice Cloning & Lip-Sync Workstation" width="100%" />
 </div>
 
-# Likeness Desk (`v2.6.0`)
+# Likeness Desk (`v2.7.0`)
 
 **Local GPU Voice Cloning & Lip-Synchronized Avatar Workstation (`127.0.0.1:9395`)**
 
@@ -34,7 +34,7 @@
 | **MCP Server (`bin/likeness-desk-mcp`)** | `stdio` (JSON-RPC 2.0) | Exposes 4 local tools (`likeness_status`, `likeness_mouth_roi`, `likeness_speak`, `likeness_diagnostics`) |
 
 ### Core HTTP Routes (`127.0.0.1:9395`)
-- `GET` / `HEAD` `/health`, `/api/health` — Service liveness, version (`2.6.0`), mode (`lazy_gpu` / `active`), and worker readiness.
+- `GET` / `HEAD` `/health`, `/api/health` — Service liveness, version (`2.7.0`), mode (`lazy_gpu` / `active`), and worker readiness.
 - `GET` / `HEAD` `/api/status` — Voice model status, portrait/motion availability, mouth ROI coordinates, GPU device name, and optional chat status.
 - `POST /api/voice` — Normalize uploaded audio via `ffmpeg` (`24 kHz` mono, 6–40s, unique temp files, 30s timeout) and train local voice conditioning.
 - `POST /api/face` — Store JPEG/PNG portrait locally in `LIKENESS_DATA_DIR/face/portrait.jpg`.

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Likeness Desk v2.6.0 — Zero-Dependency JSON-RPC 2.0 Stdio MCP Server.
+ * Likeness Desk v2.7.0 — Zero-Dependency JSON-RPC 2.0 Stdio MCP Server.
  * Exposes 4 local tools: likeness_status, likeness_mouth_roi, likeness_speak, likeness_diagnostics.
  */
 
@@ -9,7 +9,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
-const VERSION = '2.6.0';
+const VERSION = '2.7.0';
 const PROTOCOL_VERSION = '2024-11-05';
 const PORT = Number(process.env.LIKENESS_PORT || process.env.PORT || 9395);
 const ROOT = path.resolve(__dirname, '..');

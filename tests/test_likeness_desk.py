@@ -1,4 +1,4 @@
-"""Automated Developer, Security, CLI, TUI & MCP Test Suite for Likeness Desk v2.6.0.
+"""Automated Developer, Security, CLI, TUI & MCP Test Suite for Likeness Desk v2.7.0.
 
 All tests execute against isolated temporary data/public directories via LIKENESS_DATA_DIR
 and LIKENESS_PUBLIC_DIR with LIKENESS_LAZY_GPU=1 so Neal's personal ./data/ directory is
@@ -156,7 +156,7 @@ def test_health_and_api_health_include_version(sandbox):
         data = json.loads(body.decode("utf-8"))
         assert data["status"] == "healthy"
         assert data["service"] == "likeness-desk"
-        assert data["version"] == "2.6.0"
+        assert data["version"] == "2.7.0"
         assert data["mode"] == "lazy_gpu"
 
 
@@ -289,7 +289,7 @@ def test_api_status_endpoint(sandbox):
     with urllib.request.urlopen(f"{sandbox['base_url']}/api/status", timeout=2.0) as r:
         assert r.status == 200
         data = json.loads(r.read().decode("utf-8"))
-        assert data["version"] == "2.6.0"
+        assert data["version"] == "2.7.0"
         assert data["lazyGpu"] is True
         assert data["voiceModel"] is True
         assert data["voiceTrained"] is True
@@ -446,7 +446,7 @@ def test_cli_help_version_ui_and_redacted_json(sandbox):
     assert "likeness-desk" in res_help.stdout
 
     res_ver = subprocess.run([str(cli_bin), "--version"], capture_output=True, text=True, check=True, env=env)
-    assert "2.6.0" in res_ver.stdout
+    assert "2.7.0" in res_ver.stdout
 
     res_ui = subprocess.run([str(cli_bin), "--ui"], capture_output=True, text=True, check=True, env=env)
     assert res_ui.stdout.strip() == f"http://127.0.0.1:{sandbox['port']}"
@@ -455,7 +455,7 @@ def test_cli_help_version_ui_and_redacted_json(sandbox):
     assert "/home/" not in res_json.stdout, "CLI --json must redact literal /home/<user>"
     data = json.loads(res_json.stdout)
     assert data["id"] == "likeness-desk"
-    assert data["version"] == "2.6.0"
+    assert data["version"] == "2.7.0"
     assert data["daemon_active"] is True
     assert "likeness_status" in data["mcp_tools"]
 
@@ -482,7 +482,7 @@ def test_tui_real_telemetry_no_fake_metrics(sandbox):
         text=True,
         check=True,
     )
-    assert "2.6.0" in res_status.stdout
+    assert "2.7.0" in res_status.stdout
     assert "ONLINE" in res_status.stdout
 
     res_json = subprocess.run(
@@ -496,7 +496,7 @@ def test_tui_real_telemetry_no_fake_metrics(sandbox):
     assert "/home/" not in res_json.stdout
     data = json.loads(res_json.stdout)
     assert data["online"] is True
-    assert data["version"] == "2.6.0"
+    assert data["version"] == "2.7.0"
 
 
 def test_mcp_stdio_jsonrpc_initialize_list_and_call(sandbox):
@@ -529,14 +529,14 @@ def test_mcp_stdio_jsonrpc_initialize_list_and_call(sandbox):
     by_id = {m["id"]: m for m in lines}
 
     assert by_id[1]["result"]["serverInfo"]["name"] == "likeness-desk"
-    assert by_id[1]["result"]["serverInfo"]["version"] == "2.6.0"
+    assert by_id[1]["result"]["serverInfo"]["version"] == "2.7.0"
 
     tool_names = [t["name"] for t in by_id[2]["result"]["tools"]]
     assert tool_names == ["likeness_status", "likeness_mouth_roi", "likeness_speak", "likeness_diagnostics"]
 
     diag = json.loads(by_id[3]["result"]["content"][0]["text"])
     assert diag["daemonOnline"] is True
-    assert diag["version"] == "2.6.0"
+    assert diag["version"] == "2.7.0"
     assert "/home/" not in diag["dataDir"]
 
     st = json.loads(by_id[4]["result"]["content"][0]["text"])

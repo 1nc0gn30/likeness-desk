@@ -85,7 +85,7 @@
   <header class="top">
     <div class="brand-head">
       <div class="eyebrow-row">
-        <span class="eyebrow">Local GPU Pipeline · v2.6.0</span>
+        <span class="eyebrow">Local GPU Pipeline · v2.7.0</span>
         <span class="badge-open">100% Open Access</span>
       </div>
       <h1>Likeness Desk</h1>
@@ -115,6 +115,7 @@
           <button type="button" id="micBtn">Listen</button>
           <button type="submit" id="talkBtn">Talk</button>
           <button type="button" id="answerBtn">Answer</button>
+          <button type="button" id="exportMdBtn" title="Download the dialogue transcript as Markdown">Export .md</button>
         </div>
         <p class="meta">Talk synthesizes locally via Chatterbox Turbo (CPU) and renders mouth motion on your CUDA GPU (Wav2Lip). Listen uses optional browser speech recognition.</p>
       </form>
@@ -156,6 +157,7 @@
     </p>
   </footer>
 
+  <script src="/transcript_export.js"></script>
   <script src="/app.js"></script>
 </body>
 </html>

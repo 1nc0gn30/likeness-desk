@@ -1,5 +1,5 @@
 /**
- * Likeness Desk v2.6.0 — Local AI Video Double & Voice/Lip-Sync Coordinator.
+ * Likeness Desk v2.7.0 — Local AI Video Double & Voice/Lip-Sync Coordinator.
  * Voice recordings, portraits, motion clips, and profile.json stay strictly in LIKENESS_DATA_DIR (./data).
  * Optional conversational chat (/api/chat) contacts api.x.ai only when XAI_API_KEY is explicitly set.
  */
@@ -10,7 +10,7 @@ const path = require('path');
 const crypto = require('crypto');
 const { spawn } = require('child_process');
 
-const VERSION = '2.6.0';
+const VERSION = '2.7.0';
 
 function parseCliArgs(argv) {
   let port = null;
